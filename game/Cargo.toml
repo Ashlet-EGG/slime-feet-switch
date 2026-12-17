@@ -1,0 +1,23 @@
+[package]
+name = "slimefeet_game"
+version = "0.1.0"
+edition = "2021"
+description = "Slime Feet game logic core (Rust) for the static recompilation Switch port"
+
+[lib]
+name = "slimefeet_game"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+[profile.dev]
+panic = "abort"
+
+[profile.test]
+panic = "abort"
